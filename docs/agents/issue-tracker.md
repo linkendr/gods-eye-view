@@ -1,17 +1,17 @@
-# Issue tracker: GitHub
+# Issue tracker: AI-WORKSPACE
 
-Issues and specs for this repo would live as GitHub issues, but GitHub Issues are **disabled** on `linkendr/gods-eye-view` (a public fork of `bilawalsidhu/gods-eye-view`). Until Kendrick names a tracker, file nothing upstream and record work in the pull request. The commands below apply once a tracker exists. Use the `gh` CLI for all operations.
+Issues and specs for this repo live as GitHub issues in the private tracker `panopticorp-ai/AI-WORKSPACE`, each with the label `project:gods-eye-view`. GitHub Issues are **disabled** on `linkendr/gods-eye-view` (a public fork of `bilawalsidhu/gods-eye-view`), and nothing upstream is filed. Keep tracker data (issue numbers, titles, private detail) out of this public repository. Use the `gh` CLI for all operations, always with `-R panopticorp-ai/AI-WORKSPACE`.
 
 ## Conventions
 
-- **Create an issue**: `gh issue create --title "..." --body "..."`. Use a heredoc for multi-line bodies.
-- **Read an issue**: `gh issue view <number> --comments`, filtering comments by `jq` and also fetching labels.
-- **List issues**: `gh issue list --state open --json number,title,body,labels,comments --jq '[.[] | {number, title, body, labels: [.labels[].name], comments: [.comments[].body]}]'` with appropriate `--label` and `--state` filters.
-- **Comment on an issue**: `gh issue comment <number> --body "..."`
-- **Apply / remove labels**: `gh issue edit <number> --add-label "..."` / `--remove-label "..."`
-- **Close**: `gh issue close <number> --comment "..."`
+- **Create an issue**: `gh issue create -R panopticorp-ai/AI-WORKSPACE --label project:gods-eye-view --title "..." --body "..."`. Use a heredoc for multi-line bodies.
+- **Read an issue**: `gh issue view <number> -R panopticorp-ai/AI-WORKSPACE --comments`, filtering comments by `jq` and also fetching labels.
+- **List issues**: `gh issue list -R panopticorp-ai/AI-WORKSPACE --label project:gods-eye-view --state open --json number,title,body,labels,comments --jq '[.[] | {number, title, body, labels: [.labels[].name], comments: [.comments[].body]}]'` with appropriate `--label` and `--state` filters.
+- **Comment on an issue**: `gh issue comment <number> -R panopticorp-ai/AI-WORKSPACE --body "..."`
+- **Apply / remove labels**: `gh issue edit <number> -R panopticorp-ai/AI-WORKSPACE --add-label "..."` / `--remove-label "..."`
+- **Close**: `gh issue close <number> -R panopticorp-ai/AI-WORKSPACE --comment "..."`
 
-Repo: `linkendr/gods-eye-view` (public fork; upstream `bilawalsidhu/gods-eye-view`, which is not ours to file in). `gh` infers it from `git remote -v` inside a clone.
+Tracker: `panopticorp-ai/AI-WORKSPACE`, label `project:gods-eye-view`. Code and pull requests: `linkendr/gods-eye-view` (public fork; upstream `bilawalsidhu/gods-eye-view`, which is not ours to file in). `gh` infers the code repository from `git remote -v` inside a clone, so the tracker needs `-R` every time.
 
 ## Pull requests as a triage surface
 
@@ -23,19 +23,19 @@ When set to `yes`, PRs run through the same labels and states as issues, using t
 - **List external PRs for triage**: `gh pr list --state open --json number,title,body,labels,author,authorAssociation,comments` then keep only `authorAssociation` of `CONTRIBUTOR`, `FIRST_TIME_CONTRIBUTOR`, or `NONE` (drop `OWNER`/`MEMBER`/`COLLABORATOR`).
 - **Comment / label / close**: `gh pr comment`, `gh pr edit --add-label`/`--remove-label`, `gh pr close`.
 
-GitHub shares one number space across issues and PRs, so a bare `#42` may be either: resolve with `gh pr view 42` and fall back to `gh issue view 42`.
+Tracker issues and pull requests of this repository are in different repositories, so a bare `#42` is ambiguous: write `panopticorp-ai/AI-WORKSPACE#42` for a tracker issue and resolve a bare number with `gh pr view 42`.
 
 ## When a skill says "publish to the issue tracker"
 
-Create a GitHub issue.
+Create an issue in `panopticorp-ai/AI-WORKSPACE` with the label `project:gods-eye-view`.
 
 ## When a skill says "fetch the relevant ticket"
 
-Run `gh issue view <number> --comments`.
+Run `gh issue view <number> -R panopticorp-ai/AI-WORKSPACE --comments`.
 
 ## Wayfinding operations
 
-Used by `/wayfinder`. The **map** is a single issue with **child** issues as tickets.
+Used by `/wayfinder`. Every `gh issue` and `gh api repos/<owner>/<repo>/...` call below targets `panopticorp-ai/AI-WORKSPACE`. The **map** is a single issue with **child** issues as tickets.
 
 - **Map**: a single issue labelled `wayfinder:map`, holding the Notes / Decisions-so-far / Fog body. `gh issue create --label wayfinder:map`.
 - **Child ticket**: an issue linked to the map as a GitHub sub-issue (`gh api` on the sub-issues endpoint). Where sub-issues aren't enabled, add the child to a task list in the map body and put `Part of #<map>` at the top of the child body. Labels: `wayfinder:<type>` (`research`/`prototype`/`grilling`/`task`). Once claimed, the ticket is assigned to the driving dev.
@@ -46,4 +46,4 @@ Used by `/wayfinder`. The **map** is a single issue with **child** issues as tic
 
 ## Pull requests that reference an issue
 
-A fix for an `incident` or `alert` issue, and work under a tracking issue, is one pull request whose body says `Refs <owner>/<repo>#N`, never `Fixes` or `Closes`: GitHub would close the issue at merge, before the ledger sees the check recover. The ledger or the issue's owner closes it. Write the full `<owner>/<repo>#N` form when the issue lives in another repository.
+A fix for an `incident` or `alert` issue is one pull request whose body says `Refs panopticorp-ai/AI-WORKSPACE#N`, never `Fixes` or `Closes`: GitHub would close the issue at merge, before the ledger sees the check recover. The ledger or the issue's owner closes it. Work under a parent or spec issue says `Refs` for that issue, so one ticket's merge does not close the parent. Always write the full `panopticorp-ai/AI-WORKSPACE#N` form, because the tracker is not this repository.

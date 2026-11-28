@@ -23,11 +23,11 @@ A browser globe that shows live public data (aircraft, ships, satellites, earthq
 
 ### Issue tracker
 
-GitHub Issues are disabled on `linkendr/gods-eye-view`. See `docs/agents/issue-tracker.md`.
+GitHub Issues are disabled on `linkendr/gods-eye-view`. Work is tracked in `panopticorp-ai/AI-WORKSPACE` with the label `project:gods-eye-view`. See `docs/agents/issue-tracker.md`.
 
 ### Triage labels
 
-The five default labels (`needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`). See `docs/agents/triage-labels.md`.
+The five default labels (`needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`) are `panopticorp-ai/AI-WORKSPACE`'s labels. See `docs/agents/triage-labels.md`.
 
 ### Domain docs
 

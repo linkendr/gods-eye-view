@@ -1,6 +1,6 @@
 # Triage Labels
 
-The skills speak in terms of five canonical triage roles. This file maps those roles to the actual label strings used in this repo's issue tracker.
+The skills speak in terms of five canonical triage roles. This file maps those roles to the actual label strings of this repo's issue tracker, `panopticorp-ai/AI-WORKSPACE`. The labels are that repository's, not `linkendr/gods-eye-view`'s. Every gods-eye-view issue also carries `project:gods-eye-view`.
 
 | Label in mattpocock/skills | Label in our tracker | Meaning                                  |
 | -------------------------- | -------------------- | ---------------------------------------- |
@@ -16,7 +16,7 @@ Edit the right-hand column to match whatever vocabulary you actually use.
 
 ## Lane labels
 
-Each `ready-for-agent` issue of a product repository carries one lane label (Kendrick, 2026-11-20, linkendr/tools#672). The lane says which build coordinator owns it. A lane groups tickets that touch different files, so its workers run side by side. It is not a code layer: a feature's API route, data and page stay one ticket in one lane.
+Each `ready-for-agent` issue of a product repository carries one lane label (these three exist in `panopticorp-ai/AI-WORKSPACE`) (Kendrick, 2026-11-20, linkendr/tools#672). The lane says which build coordinator owns it. A lane groups tickets that touch different files, so its workers run side by side. It is not a code layer: a feature's API route, data and page stay one ticket in one lane.
 
 | Label | Takes |
 |---|---|
